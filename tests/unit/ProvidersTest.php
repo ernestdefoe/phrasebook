@@ -23,7 +23,7 @@ class ProvidersTest extends TestCase
     {
         return new Job(
             ['7' => ['key' => 'core.forum.x', 'text' => '{count, plural, one {# reply} other {# replies}}', 'feedback' => null],
-             '8' => ['key' => 'core.forum.y', 'text' => 'Reply', 'feedback' => 'Your reply had no translation for this id.']],
+                '8' => ['key' => 'core.forum.y', 'text' => 'Reply', 'feedback' => 'Your reply had no translation for this id.']],
             'de',
             'German',
             $model,

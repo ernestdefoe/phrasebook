@@ -141,6 +141,7 @@ class Vault
 
         if ($written === false || ! @chmod($tmp, 0600)) {
             @unlink($tmp);
+
             throw new RuntimeException('storage/phrasebook is not writable.');
         }
 
