@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Phrasebook\Settings;
+namespace ErnestDefoe\Phrasebook\Settings;
 
-use Ernestdefoe\Phrasebook\Provider\Catalog;
+use ErnestDefoe\Phrasebook\Provider\Catalog;
 use Flarum\Settings\SettingsRepositoryInterface;
 
 /**

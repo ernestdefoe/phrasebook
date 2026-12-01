@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Phrasebook\Provider;
+namespace ErnestDefoe\Phrasebook\Provider;
 
-use Ernestdefoe\Phrasebook\Icu\Segmenter;
-use Ernestdefoe\Phrasebook\Net\Http;
-use Ernestdefoe\Phrasebook\Net\Refused;
+use ErnestDefoe\Phrasebook\Icu\Segmenter;
+use ErnestDefoe\Phrasebook\Net\Http;
+use ErnestDefoe\Phrasebook\Net\Refused;
 
 /**
  * DeepL and Google Cloud Translation. These engines translate text, not ICU,

@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Phrasebook\Provider;
+namespace ErnestDefoe\Phrasebook\Provider;
 
-use Ernestdefoe\Phrasebook\Settings\Settings;
-use Ernestdefoe\Phrasebook\Settings\Vault;
+use ErnestDefoe\Phrasebook\Settings\Settings;
+use ErnestDefoe\Phrasebook\Settings\Vault;
 use Illuminate\Contracts\Cache\Repository as Cache;
 
 /**

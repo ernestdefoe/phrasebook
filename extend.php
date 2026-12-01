@@ -1,7 +1,7 @@
 <?php
 
-use Ernestdefoe\Phrasebook\Api;
-use Ernestdefoe\Phrasebook\Settings\Settings;
+use ErnestDefoe\Phrasebook\Api;
+use ErnestDefoe\Phrasebook\Settings\Settings;
 use Flarum\Extend;
 
 $settings = new Extend\Settings();

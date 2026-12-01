@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Phrasebook\Net;
+namespace ErnestDefoe\Phrasebook\Net;
 
 /**
  * Every call to an AI or translation provider goes through here.

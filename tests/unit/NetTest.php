@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Phrasebook\Tests\unit;
+namespace ErnestDefoe\Phrasebook\Tests\unit;
 
-use Ernestdefoe\Phrasebook\Net\Address;
-use Ernestdefoe\Phrasebook\Net\Refused;
+use ErnestDefoe\Phrasebook\Net\Address;
+use ErnestDefoe\Phrasebook\Net\Refused;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

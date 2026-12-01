@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Phrasebook\Provider;
+namespace ErnestDefoe\Phrasebook\Provider;
 
 /**
  * Every provider Phrasebook can call. Hosted providers have a fixed base URL

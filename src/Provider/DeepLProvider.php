@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Phrasebook\Provider;
+namespace ErnestDefoe\Phrasebook\Provider;
 
-use Ernestdefoe\Phrasebook\Strings\Languages;
+use ErnestDefoe\Phrasebook\Strings\Languages;
 
 /**
  * DeepL. Free-plan keys (ending ":fx") go to api-free.deepl.com. The tone

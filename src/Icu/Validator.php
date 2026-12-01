@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Phrasebook\Icu;
+namespace ErnestDefoe\Phrasebook\Icu;
 
 /**
  * Checks a translation against its English source before anyone can save it.

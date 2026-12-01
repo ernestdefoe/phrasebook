@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Phrasebook\Icu;
+namespace ErnestDefoe\Phrasebook\Icu;
 
 /**
  * A small ICU MessageFormat parser, enough to check a translation against its

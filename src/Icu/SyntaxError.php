@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Phrasebook\Icu;
+namespace ErnestDefoe\Phrasebook\Icu;
 
 use RuntimeException;
 

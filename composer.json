@@ -49,12 +49,13 @@
     "prefer-stable": true,
     "autoload": {
         "psr-4": {
-            "Ernestdefoe\\Phrasebook\\": "src/"
-        }
+            "ErnestDefoe\\Phrasebook\\": "src/"
+        },
+        "files": ["compat.php"]
     },
     "autoload-dev": {
         "psr-4": {
-            "Ernestdefoe\\Phrasebook\\Tests\\": "tests/"
+            "ErnestDefoe\\Phrasebook\\Tests\\": "tests/"
         }
     },
     "require-dev": {

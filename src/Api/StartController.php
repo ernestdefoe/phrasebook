@@ -1,17 +1,17 @@
 <?php
 
-namespace Ernestdefoe\Phrasebook\Api;
+namespace ErnestDefoe\Phrasebook\Api;
 
-use Ernestdefoe\Phrasebook\Provider\Catalog;
-use Ernestdefoe\Phrasebook\Provider\Job;
-use Ernestdefoe\Phrasebook\Provider\Pricing;
-use Ernestdefoe\Phrasebook\Run\Estimator;
-use Ernestdefoe\Phrasebook\Run\Run;
-use Ernestdefoe\Phrasebook\Run\Runs;
-use Ernestdefoe\Phrasebook\Settings\Settings;
-use Ernestdefoe\Phrasebook\Settings\Vault;
-use Ernestdefoe\Phrasebook\Strings\Languages;
-use Ernestdefoe\Phrasebook\Strings\Scanner;
+use ErnestDefoe\Phrasebook\Provider\Catalog;
+use ErnestDefoe\Phrasebook\Provider\Job;
+use ErnestDefoe\Phrasebook\Provider\Pricing;
+use ErnestDefoe\Phrasebook\Run\Estimator;
+use ErnestDefoe\Phrasebook\Run\Run;
+use ErnestDefoe\Phrasebook\Run\Runs;
+use ErnestDefoe\Phrasebook\Settings\Settings;
+use ErnestDefoe\Phrasebook\Settings\Vault;
+use ErnestDefoe\Phrasebook\Strings\Languages;
+use ErnestDefoe\Phrasebook\Strings\Scanner;
 use Flarum\Foundation\ValidationException;
 use Flarum\Http\RequestUtil;
 use Psr\Http\Message\ServerRequestInterface;

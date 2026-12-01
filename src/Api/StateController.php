@@ -1,15 +1,15 @@
 <?php
 
-namespace Ernestdefoe\Phrasebook\Api;
+namespace ErnestDefoe\Phrasebook\Api;
 
-use Ernestdefoe\Phrasebook\Export\Exporter;
-use Ernestdefoe\Phrasebook\Provider\Catalog;
-use Ernestdefoe\Phrasebook\Provider\Pricing;
-use Ernestdefoe\Phrasebook\Run\Run;
-use Ernestdefoe\Phrasebook\Run\Runs;
-use Ernestdefoe\Phrasebook\Settings\Settings;
-use Ernestdefoe\Phrasebook\Settings\Vault;
-use Ernestdefoe\Phrasebook\Strings\Languages;
+use ErnestDefoe\Phrasebook\Export\Exporter;
+use ErnestDefoe\Phrasebook\Provider\Catalog;
+use ErnestDefoe\Phrasebook\Provider\Pricing;
+use ErnestDefoe\Phrasebook\Run\Run;
+use ErnestDefoe\Phrasebook\Run\Runs;
+use ErnestDefoe\Phrasebook\Settings\Settings;
+use ErnestDefoe\Phrasebook\Settings\Vault;
+use ErnestDefoe\Phrasebook\Strings\Languages;
 use Flarum\Extension\ExtensionManager;
 use Flarum\Locale\LocaleManager;
 use Illuminate\Database\ConnectionInterface;

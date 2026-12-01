@@ -1,11 +1,11 @@
 <?php
 
-namespace Ernestdefoe\Phrasebook\Tests\unit;
+namespace ErnestDefoe\Phrasebook\Tests\unit;
 
-use Ernestdefoe\Phrasebook\Icu\Parser;
-use Ernestdefoe\Phrasebook\Icu\Segmenter;
-use Ernestdefoe\Phrasebook\Icu\SyntaxError;
-use Ernestdefoe\Phrasebook\Icu\Validator;
+use ErnestDefoe\Phrasebook\Icu\Parser;
+use ErnestDefoe\Phrasebook\Icu\Segmenter;
+use ErnestDefoe\Phrasebook\Icu\SyntaxError;
+use ErnestDefoe\Phrasebook\Icu\Validator;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -159,10 +159,10 @@ class IcuTest extends TestCase
     public function test_a_models_plural_must_give_every_form_the_language_needs(): void
     {
         $source = '{count, plural, one {# reply} other {# replies}}';
-        $russian = \Ernestdefoe\Phrasebook\Strings\Languages::pluralCategories('ru');
+        $russian = \ErnestDefoe\Phrasebook\Strings\Languages::pluralCategories('ru');
         $this->assertSame(['one', 'few', 'many', 'other'], $russian);
-        $this->assertSame(['one', 'other'], \Ernestdefoe\Phrasebook\Strings\Languages::pluralCategories('de'));
-        $this->assertSame(['other'], \Ernestdefoe\Phrasebook\Strings\Languages::pluralCategories('ja'));
+        $this->assertSame(['one', 'other'], \ErnestDefoe\Phrasebook\Strings\Languages::pluralCategories('de'));
+        $this->assertSame(['other'], \ErnestDefoe\Phrasebook\Strings\Languages::pluralCategories('ja'));
 
         $two = '{count, plural, one {# ответ} other {# ответа}}';
         $this->assertContains('plural_form_missing', array_column(Validator::check($source, $two, $russian), 'code'));
@@ -175,9 +175,9 @@ class IcuTest extends TestCase
 
     public function test_a_locale_is_stored_the_way_the_pack_spells_it(): void
     {
-        $this->assertSame('pt-BR', \Ernestdefoe\Phrasebook\Strings\Languages::canonical('pt_BR', ['en', 'pt-BR']));
-        $this->assertSame('zh_Hans', \Ernestdefoe\Phrasebook\Strings\Languages::canonical('zh-hans', ['zh_Hans']));
-        $this->assertSame('nl', \Ernestdefoe\Phrasebook\Strings\Languages::canonical('nl', ['de']));
+        $this->assertSame('pt-BR', \ErnestDefoe\Phrasebook\Strings\Languages::canonical('pt_BR', ['en', 'pt-BR']));
+        $this->assertSame('zh_Hans', \ErnestDefoe\Phrasebook\Strings\Languages::canonical('zh-hans', ['zh_Hans']));
+        $this->assertSame('nl', \ErnestDefoe\Phrasebook\Strings\Languages::canonical('nl', ['de']));
     }
 
     /** @return list<array{0: string, 1: string, 2: string}> */

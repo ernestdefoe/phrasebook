@@ -1,11 +1,11 @@
 <?php
 
-namespace Ernestdefoe\Phrasebook\Export;
+namespace ErnestDefoe\Phrasebook\Export;
 
-use Ernestdefoe\Phrasebook\Icu\Validator;
-use Ernestdefoe\Phrasebook\Run\Runs;
-use Ernestdefoe\Phrasebook\Strings\Languages;
-use Ernestdefoe\Phrasebook\Strings\Scanner;
+use ErnestDefoe\Phrasebook\Icu\Validator;
+use ErnestDefoe\Phrasebook\Run\Runs;
+use ErnestDefoe\Phrasebook\Strings\Languages;
+use ErnestDefoe\Phrasebook\Strings\Scanner;
 use Flarum\Extension\ExtensionManager;
 use Illuminate\Database\ConnectionInterface;
 use Symfony\Component\Yaml\Yaml;

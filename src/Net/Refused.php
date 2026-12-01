@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Phrasebook\Net;
+namespace ErnestDefoe\Phrasebook\Net;
 
 use RuntimeException;
 

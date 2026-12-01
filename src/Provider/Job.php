@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Phrasebook\Provider;
+namespace ErnestDefoe\Phrasebook\Provider;
 
 /**
  * One batch of strings to translate and how. Items are

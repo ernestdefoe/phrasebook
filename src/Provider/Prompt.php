@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Phrasebook\Provider;
+namespace ErnestDefoe\Phrasebook\Provider;
 
-use Ernestdefoe\Phrasebook\Net\Response;
-use Ernestdefoe\Phrasebook\Strings\Languages;
+use ErnestDefoe\Phrasebook\Net\Response;
+use ErnestDefoe\Phrasebook\Strings\Languages;
 
 /**
  * What every language model is told, and how its answer is read back.

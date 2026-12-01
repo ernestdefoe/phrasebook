@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Phrasebook\Strings;
+namespace ErnestDefoe\Phrasebook\Strings;
 
 /**
  * Locale codes as Flarum language packs write them ("de", "pt_BR",

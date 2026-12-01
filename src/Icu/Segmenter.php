@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Phrasebook\Icu;
+namespace ErnestDefoe\Phrasebook\Icu;
 
 /**
  * Prepares ICU messages for machine translation engines (DeepL, Google), which

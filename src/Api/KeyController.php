@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Phrasebook\Api;
+namespace ErnestDefoe\Phrasebook\Api;
 
-use Ernestdefoe\Phrasebook\Provider\Catalog;
-use Ernestdefoe\Phrasebook\Settings\Vault;
+use ErnestDefoe\Phrasebook\Provider\Catalog;
+use ErnestDefoe\Phrasebook\Settings\Vault;
 use Flarum\Foundation\ValidationException;
 use Illuminate\Contracts\Cache\Repository as Cache;
 use Illuminate\Support\Arr;

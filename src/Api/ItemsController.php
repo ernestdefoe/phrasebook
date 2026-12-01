@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Phrasebook\Api;
+namespace ErnestDefoe\Phrasebook\Api;
 
-use Ernestdefoe\Phrasebook\Run\Runs;
+use ErnestDefoe\Phrasebook\Run\Runs;
 use Illuminate\Database\ConnectionInterface;
 use Illuminate\Support\Arr;
 use Psr\Http\Message\ServerRequestInterface;

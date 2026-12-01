@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Phrasebook\Provider;
+namespace ErnestDefoe\Phrasebook\Provider;
 
-use Ernestdefoe\Phrasebook\Net\Http;
-use Ernestdefoe\Phrasebook\Settings\Settings;
-use Ernestdefoe\Phrasebook\Settings\Vault;
+use ErnestDefoe\Phrasebook\Net\Http;
+use ErnestDefoe\Phrasebook\Settings\Settings;
+use ErnestDefoe\Phrasebook\Settings\Vault;
 
 class Factory
 {

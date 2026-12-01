@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Phrasebook\Settings;
+namespace ErnestDefoe\Phrasebook\Settings;
 
 use Flarum\Foundation\Paths;
 use Illuminate\Database\ConnectionInterface;

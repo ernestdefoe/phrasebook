@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Phrasebook\Api;
+namespace ErnestDefoe\Phrasebook\Api;
 
-use Ernestdefoe\Phrasebook\Run\Run;
-use Ernestdefoe\Phrasebook\Strings\Languages;
+use ErnestDefoe\Phrasebook\Run\Run;
+use ErnestDefoe\Phrasebook\Strings\Languages;
 use Flarum\Foundation\ValidationException;
 use Flarum\Http\Exception\RouteNotFoundException;
 use Flarum\Http\RequestUtil;

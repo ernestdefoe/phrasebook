@@ -1,18 +1,18 @@
 <?php
 
-namespace Ernestdefoe\Phrasebook\Run;
+namespace ErnestDefoe\Phrasebook\Run;
 
 use Carbon\Carbon;
-use Ernestdefoe\Phrasebook\Icu\Validator;
-use Ernestdefoe\Phrasebook\Provider\BatchFailed;
-use Ernestdefoe\Phrasebook\Provider\Catalog;
-use Ernestdefoe\Phrasebook\Provider\Factory;
-use Ernestdefoe\Phrasebook\Provider\Job;
-use Ernestdefoe\Phrasebook\Provider\Pricing;
-use Ernestdefoe\Phrasebook\Provider\ProviderError;
-use Ernestdefoe\Phrasebook\Provider\Usage;
-use Ernestdefoe\Phrasebook\Settings\Settings;
-use Ernestdefoe\Phrasebook\Strings\Languages;
+use ErnestDefoe\Phrasebook\Icu\Validator;
+use ErnestDefoe\Phrasebook\Provider\BatchFailed;
+use ErnestDefoe\Phrasebook\Provider\Catalog;
+use ErnestDefoe\Phrasebook\Provider\Factory;
+use ErnestDefoe\Phrasebook\Provider\Job;
+use ErnestDefoe\Phrasebook\Provider\Pricing;
+use ErnestDefoe\Phrasebook\Provider\ProviderError;
+use ErnestDefoe\Phrasebook\Provider\Usage;
+use ErnestDefoe\Phrasebook\Settings\Settings;
+use ErnestDefoe\Phrasebook\Strings\Languages;
 use Illuminate\Database\ConnectionInterface;
 use Psr\Log\LoggerInterface;
 

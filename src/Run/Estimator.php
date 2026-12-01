@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Phrasebook\Run;
+namespace ErnestDefoe\Phrasebook\Run;
 
-use Ernestdefoe\Phrasebook\Icu\Segmenter;
-use Ernestdefoe\Phrasebook\Provider\Job;
-use Ernestdefoe\Phrasebook\Provider\Prompt;
+use ErnestDefoe\Phrasebook\Icu\Segmenter;
+use ErnestDefoe\Phrasebook\Provider\Job;
+use ErnestDefoe\Phrasebook\Provider\Prompt;
 
 /**
  * Token and character estimates: the dry run's cost range, and each batch's

@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Phrasebook\Tests\integration\api;
+namespace ErnestDefoe\Phrasebook\Tests\integration\api;
 
-use Ernestdefoe\Phrasebook\Net\Http;
-use Ernestdefoe\Phrasebook\Settings\Settings;
-use Ernestdefoe\Phrasebook\Tests\unit\FakeHttp;
+use ErnestDefoe\Phrasebook\Net\Http;
+use ErnestDefoe\Phrasebook\Settings\Settings;
+use ErnestDefoe\Phrasebook\Tests\unit\FakeHttp;
 use Flarum\Testing\integration\RetrievesAuthorizedUsers;
 use Flarum\Testing\integration\TestCase;
 use Flarum\User\User;
@@ -76,13 +76,13 @@ class PhrasebookTest extends TestCase
     private function answerBatches(): void
     {
         $this->http = new class extends FakeHttp {
-            protected function send(string $method, array $target, array $headers, ?string $body, int $timeout): \Ernestdefoe\Phrasebook\Net\Response
+            protected function send(string $method, array $target, array $headers, ?string $body, int $timeout): \ErnestDefoe\Phrasebook\Net\Response
             {
                 $this->sent[] = ['method' => $method, 'target' => $target, 'headers' => $headers, 'body' => $body === null ? null : json_decode($body, true)];
                 $items = json_decode(json_decode((string) $body, true)['messages'][1]['content'], true);
                 $out = array_map(fn ($item) => ['id' => $item['id'], 'text' => 'XX: '.$item['text']], $items);
 
-                return new \Ernestdefoe\Phrasebook\Net\Response(200, [], (string) json_encode([
+                return new \ErnestDefoe\Phrasebook\Net\Response(200, [], (string) json_encode([
                     'choices' => [['finish_reason' => 'stop', 'message' => ['content' => json_encode(['translations' => $out])]]],
                     'usage' => ['prompt_tokens' => 1000, 'completion_tokens' => 500],
                 ]));
@@ -216,7 +216,7 @@ class PhrasebookTest extends TestCase
     #[Test]
     public function an_extension_with_nothing_left_to_translate_is_still_listed(): void
     {
-        $english = $this->app()->getContainer()->make(\Ernestdefoe\Phrasebook\Strings\Scanner::class)->english();
+        $english = $this->app()->getContainer()->make(\ErnestDefoe\Phrasebook\Strings\Scanner::class)->english();
         $rows = [];
         foreach ($english as $key => $source) {
             if (str_starts_with($key, 'validation.')) {
@@ -434,8 +434,8 @@ class PhrasebookTest extends TestCase
 
         $container = $this->app()->getContainer();
         $container->instance(Http::class, $this->http);
-        $job = new \Ernestdefoe\Phrasebook\Job\ProcessRun($id);
-        $job->handle($container->make(\Ernestdefoe\Phrasebook\Run\Processor::class), $queue);
+        $job = new \ErnestDefoe\Phrasebook\Job\ProcessRun($id);
+        $job->handle($container->make(\ErnestDefoe\Phrasebook\Run\Processor::class), $queue);
 
         // One batch done, the next job queued straight away.
         $this->assertCount(1, $this->http->sent);
@@ -446,8 +446,8 @@ class PhrasebookTest extends TestCase
         $limited = new FakeHttp();
         $limited->answer(429, ['error' => ['message' => 'slow down']], ['retry-after' => '42']);
         $container->instance(Http::class, $limited);
-        $container->forgetInstance(\Ernestdefoe\Phrasebook\Provider\Factory::class);
-        $job->handle($container->make(\Ernestdefoe\Phrasebook\Run\Processor::class), $queue);
+        $container->forgetInstance(\ErnestDefoe\Phrasebook\Provider\Factory::class);
+        $job->handle($container->make(\ErnestDefoe\Phrasebook\Run\Processor::class), $queue);
 
         $this->assertSame('waiting', $this->database()->table('phrasebook_runs')->where('id', $id)->value('status'));
         $this->assertGreaterThanOrEqual(40, $queue->pushed[1][0]);
@@ -465,12 +465,12 @@ class PhrasebookTest extends TestCase
                 parent::__construct();
             }
 
-            protected function send(string $method, array $target, array $headers, ?string $body, int $timeout): \Ernestdefoe\Phrasebook\Net\Response
+            protected function send(string $method, array $target, array $headers, ?string $body, int $timeout): \ErnestDefoe\Phrasebook\Net\Response
             {
                 ($this->during)();
                 $items = json_decode(json_decode((string) $body, true)['messages'][1]['content'], true);
 
-                return new \Ernestdefoe\Phrasebook\Net\Response(200, [], (string) json_encode([
+                return new \ErnestDefoe\Phrasebook\Net\Response(200, [], (string) json_encode([
                     'choices' => [['finish_reason' => 'stop', 'message' => ['content' => json_encode(['translations' => array_map(fn ($i) => ['id' => $i['id'], 'text' => 'XX: '.$i['text']], $items)])]]],
                     'usage' => ['prompt_tokens' => 10, 'completion_tokens' => 10],
                 ]));

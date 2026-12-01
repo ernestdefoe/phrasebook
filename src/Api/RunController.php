@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Phrasebook\Api;
+namespace ErnestDefoe\Phrasebook\Api;
 
-use Ernestdefoe\Phrasebook\Run\Processor;
-use Ernestdefoe\Phrasebook\Run\Run;
-use Ernestdefoe\Phrasebook\Run\Runs;
+use ErnestDefoe\Phrasebook\Run\Processor;
+use ErnestDefoe\Phrasebook\Run\Run;
+use ErnestDefoe\Phrasebook\Run\Runs;
 use Illuminate\Database\ConnectionInterface;
 use Psr\Http\Message\ServerRequestInterface;
 

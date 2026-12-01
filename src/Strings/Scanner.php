@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Phrasebook\Strings;
+namespace ErnestDefoe\Phrasebook\Strings;
 
-use Ernestdefoe\Phrasebook\Icu\Validator;
+use ErnestDefoe\Phrasebook\Icu\Validator;
 use Flarum\Extension\ExtensionManager;
 use Flarum\Locale\LocaleManager;
 use Illuminate\Database\ConnectionInterface;

@@ -1,14 +1,14 @@
 <?php
 
-namespace Ernestdefoe\Phrasebook\Run;
+namespace ErnestDefoe\Phrasebook\Run;
 
 use Carbon\Carbon;
-use Ernestdefoe\Phrasebook\Icu\Validator;
-use Ernestdefoe\Phrasebook\Job\ProcessRun;
-use Ernestdefoe\Phrasebook\Provider\Factory;
-use Ernestdefoe\Phrasebook\Provider\Job;
-use Ernestdefoe\Phrasebook\Provider\ProviderError;
-use Ernestdefoe\Phrasebook\Strings\Scanner;
+use ErnestDefoe\Phrasebook\Icu\Validator;
+use ErnestDefoe\Phrasebook\Job\ProcessRun;
+use ErnestDefoe\Phrasebook\Provider\Factory;
+use ErnestDefoe\Phrasebook\Provider\Job;
+use ErnestDefoe\Phrasebook\Provider\ProviderError;
+use ErnestDefoe\Phrasebook\Strings\Scanner;
 use Flarum\Extension\ExtensionManager;
 use Flarum\Foundation\ValidationException;
 use Illuminate\Contracts\Container\Container;

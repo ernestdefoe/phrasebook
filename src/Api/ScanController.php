@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Phrasebook\Api;
+namespace ErnestDefoe\Phrasebook\Api;
 
-use Ernestdefoe\Phrasebook\Strings\Languages;
-use Ernestdefoe\Phrasebook\Strings\Scanner;
+use ErnestDefoe\Phrasebook\Strings\Languages;
+use ErnestDefoe\Phrasebook\Strings\Scanner;
 use Psr\Http\Message\ServerRequestInterface;
 
 /** How far a locale is from English, per extension. */

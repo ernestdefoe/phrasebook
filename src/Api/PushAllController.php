@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Phrasebook\Api;
+namespace ErnestDefoe\Phrasebook\Api;
 
-use Ernestdefoe\Phrasebook\Run\Runs;
+use ErnestDefoe\Phrasebook\Run\Runs;
 use Flarum\Foundation\ValidationException;
 use Psr\Http\Message\ServerRequestInterface;
 

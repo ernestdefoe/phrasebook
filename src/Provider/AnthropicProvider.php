@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Phrasebook\Provider;
+namespace ErnestDefoe\Phrasebook\Provider;
 
-use Ernestdefoe\Phrasebook\Net\Http;
-use Ernestdefoe\Phrasebook\Net\Refused;
+use ErnestDefoe\Phrasebook\Net\Http;
+use ErnestDefoe\Phrasebook\Net\Refused;
 
 /**
  * Claude, through the Messages API. Structured outputs guarantee the reply

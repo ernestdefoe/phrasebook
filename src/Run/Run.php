@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Phrasebook\Run;
+namespace ErnestDefoe\Phrasebook\Run;
 
 use Carbon\Carbon;
 use Flarum\Database\AbstractModel;

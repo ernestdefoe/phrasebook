@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Phrasebook\Tests\unit;
+namespace ErnestDefoe\Phrasebook\Tests\unit;
 
-use Ernestdefoe\Phrasebook\Net\Http;
-use Ernestdefoe\Phrasebook\Net\Response;
+use ErnestDefoe\Phrasebook\Net\Http;
+use ErnestDefoe\Phrasebook\Net\Response;
 
 /**
  * Http that answers from a queue instead of the network, recording each

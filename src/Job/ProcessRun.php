@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Phrasebook\Job;
+namespace ErnestDefoe\Phrasebook\Job;
 
-use Ernestdefoe\Phrasebook\Run\Processor;
-use Ernestdefoe\Phrasebook\Run\Run;
+use ErnestDefoe\Phrasebook\Run\Processor;
+use ErnestDefoe\Phrasebook\Run\Run;
 use Flarum\Queue\AbstractJob;
 use Illuminate\Contracts\Queue\Queue;
 

@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Phrasebook\Net;
+namespace ErnestDefoe\Phrasebook\Net;
 
 /**
  * Sorts an IP address into the three kinds Phrasebook cares about:

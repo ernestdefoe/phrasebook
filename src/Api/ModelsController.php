@@ -1,12 +1,12 @@
 <?php
 
-namespace Ernestdefoe\Phrasebook\Api;
+namespace ErnestDefoe\Phrasebook\Api;
 
-use Ernestdefoe\Phrasebook\Provider\Catalog;
-use Ernestdefoe\Phrasebook\Provider\Factory;
-use Ernestdefoe\Phrasebook\Provider\Pricing;
-use Ernestdefoe\Phrasebook\Provider\ProviderError;
-use Ernestdefoe\Phrasebook\Settings\Settings;
+use ErnestDefoe\Phrasebook\Provider\Catalog;
+use ErnestDefoe\Phrasebook\Provider\Factory;
+use ErnestDefoe\Phrasebook\Provider\Pricing;
+use ErnestDefoe\Phrasebook\Provider\ProviderError;
+use ErnestDefoe\Phrasebook\Settings\Settings;
 use Flarum\Foundation\ValidationException;
 use Illuminate\Contracts\Cache\Repository as Cache;
 use Illuminate\Support\Arr;

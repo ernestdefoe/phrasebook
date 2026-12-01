@@ -1,20 +1,20 @@
 <?php
 
-namespace Ernestdefoe\Phrasebook\Tests\unit;
+namespace ErnestDefoe\Phrasebook\Tests\unit;
 
-use Ernestdefoe\Phrasebook\Provider\AnthropicProvider;
-use Ernestdefoe\Phrasebook\Provider\BatchFailed;
-use Ernestdefoe\Phrasebook\Provider\DeepLProvider;
-use Ernestdefoe\Phrasebook\Provider\GeminiProvider;
-use Ernestdefoe\Phrasebook\Provider\GoogleProvider;
-use Ernestdefoe\Phrasebook\Provider\Job;
-use Ernestdefoe\Phrasebook\Provider\OpenAiProvider;
-use Ernestdefoe\Phrasebook\Provider\Pricing;
-use Ernestdefoe\Phrasebook\Provider\Prompt;
-use Ernestdefoe\Phrasebook\Provider\ProviderError;
-use Ernestdefoe\Phrasebook\Provider\Usage;
-use Ernestdefoe\Phrasebook\Run\Estimator;
-use Ernestdefoe\Phrasebook\Strings\Languages;
+use ErnestDefoe\Phrasebook\Provider\AnthropicProvider;
+use ErnestDefoe\Phrasebook\Provider\BatchFailed;
+use ErnestDefoe\Phrasebook\Provider\DeepLProvider;
+use ErnestDefoe\Phrasebook\Provider\GeminiProvider;
+use ErnestDefoe\Phrasebook\Provider\GoogleProvider;
+use ErnestDefoe\Phrasebook\Provider\Job;
+use ErnestDefoe\Phrasebook\Provider\OpenAiProvider;
+use ErnestDefoe\Phrasebook\Provider\Pricing;
+use ErnestDefoe\Phrasebook\Provider\Prompt;
+use ErnestDefoe\Phrasebook\Provider\ProviderError;
+use ErnestDefoe\Phrasebook\Provider\Usage;
+use ErnestDefoe\Phrasebook\Run\Estimator;
+use ErnestDefoe\Phrasebook\Strings\Languages;
 use PHPUnit\Framework\TestCase;
 
 class ProvidersTest extends TestCase
@@ -288,7 +288,7 @@ class ProvidersTest extends TestCase
         // and that exception (and its trace) ends up in the forum's log.
         $storage = tempnam(sys_get_temp_dir(), 'pb');
         $paths = new \Flarum\Foundation\Paths(['base' => sys_get_temp_dir(), 'public' => sys_get_temp_dir(), 'storage' => $storage]);
-        $vault = new \Ernestdefoe\Phrasebook\Settings\Vault($this->createStub(\Illuminate\Database\ConnectionInterface::class), $paths);
+        $vault = new \ErnestDefoe\Phrasebook\Settings\Vault($this->createStub(\Illuminate\Database\ConnectionInterface::class), $paths);
 
         try {
             $vault->put('openai', 'sk-TOPSECRET-1234567890');

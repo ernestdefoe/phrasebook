@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Phrasebook\Api;
+namespace ErnestDefoe\Phrasebook\Api;
 
-use Ernestdefoe\Phrasebook\Export\Exporter;
+use ErnestDefoe\Phrasebook\Export\Exporter;
 use Flarum\Foundation\ValidationException;
 use Laminas\Diactoros\Response;
 use Laminas\Diactoros\Stream;

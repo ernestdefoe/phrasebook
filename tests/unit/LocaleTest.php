@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Phrasebook\Tests\unit;
+namespace ErnestDefoe\Phrasebook\Tests\unit;
 
-use Ernestdefoe\Phrasebook\Strings\Scanner;
+use ErnestDefoe\Phrasebook\Strings\Scanner;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Yaml\Yaml;
