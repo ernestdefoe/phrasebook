@@ -270,6 +270,29 @@ class PhrasebookTest extends TestCase
     }
 
     #[Test]
+    public function a_long_glossary_for_many_languages_still_starts_and_fits_the_settings_column(): void
+    {
+        // Each start remembers its tone, notes and glossary per language in one
+        // setting; MySQL's settings.value is TEXT (64 KB), so eight languages with
+        // a long glossary used to overflow it and the start failed with a 500.
+        $this->call('POST', '/keys/openai', 1, ['key' => 'sk-x']);
+        $this->answerBatches();
+        $locales = ['de', 'es', 'pt', 'it', 'fr', 'nl', 'zh-Hans', 'pl'];
+        $glossary = implode("\n", array_fill(0, 400, 'Diskussion = discussion'));
+
+        $response = $this->call('POST', '/runs', 1, [
+            'dry' => false, 'locales' => $locales, 'namespaces' => ['validation'], 'reasons' => ['missing'],
+            'provider' => 'openai', 'model' => 'gpt-test', 'budget' => 5, 'glossary' => $glossary,
+        ]);
+
+        $this->assertSame(200, $response->getStatusCode(), (string) $response->getBody());
+        $stored = (string) $this->app()->getContainer()->make(\Flarum\Settings\SettingsRepositoryInterface::class)->get(Settings::PREFIX.'style');
+        $this->assertLessThanOrEqual(65535, strlen($stored));
+        // The language started last is always remembered.
+        $this->assertSame($glossary, json_decode($stored, true)['pl']['glossary']);
+    }
+
+    #[Test]
     public function accept_and_push_all_saves_every_finished_language_and_clears_it_from_the_list(): void
     {
         $this->call('POST', '/keys/openai', 1, ['key' => 'sk-x']);

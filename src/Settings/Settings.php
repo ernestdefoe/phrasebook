@@ -121,8 +121,17 @@ class Settings
     public function saveStyle(string $locale, array $style): void
     {
         $all = $this->json('style');
+        unset($all[$locale]);
         $all[$locale] = $style;
-        $this->settings->set(self::PREFIX.'style', json_encode($all, JSON_UNESCAPED_UNICODE));
+
+        // settings.value is TEXT (64 KB) on MySQL: a long glossary saved for many
+        // languages overflowed it and the run failed to start. The languages used
+        // least recently give up their remembered style first.
+        while (strlen($json = (string) json_encode($all, JSON_UNESCAPED_UNICODE)) > 65535 && count($all) > 1) {
+            array_shift($all);
+        }
+
+        $this->settings->set(self::PREFIX.'style', $json);
     }
 
     /**
