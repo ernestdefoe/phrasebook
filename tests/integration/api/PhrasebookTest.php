@@ -270,6 +270,36 @@ class PhrasebookTest extends TestCase
     }
 
     #[Test]
+    public function keys_that_differ_only_in_case_start_and_never_overwrite_each_other_in_linguist(): void
+    {
+        // mrcaspan/flarum2-email-editor has placeholder_help.Attendee and
+        // placeholder_help.attendee. MySQL compares text case-insensitively, so
+        // the second key broke the run's unique index: Start translation 500ed.
+        $locales = $this->app()->getContainer()->make(\Flarum\Locale\LocaleManager::class);
+        $locales->addTranslations('en', __DIR__.'/../../fixtures/case-twins/en.yml');
+        $locales->clearCache();
+        $this->call('POST', '/keys/openai', 1, ['key' => 'sk-x']);
+        $this->answerBatches();
+
+        $started = $this->call('POST', '/runs', 1, ['locales' => ['nl'], 'namespaces' => ['casetwins'], 'reasons' => ['missing'], 'provider' => 'openai', 'model' => 'gpt-test', 'budget' => 5]);
+        $this->assertSame(200, $started->getStatusCode(), (string) $started->getBody());
+        $id = $this->json($started)['runs'][0]['id'];
+
+        $this->assertSame(2, $this->finish($id)['counts']['translated']);
+        $this->call('POST', "/runs/$id/accept-all");
+        $saved = $this->json($this->call('POST', "/runs/$id/save"));
+
+        // Linguist's own unique index is case-insensitive on MySQL, so there it
+        // holds only one of the pair: the other is skipped, never written over it.
+        $rows = $this->database()->table('fof_linguist_strings')->where('locale', 'nl')->where('key', 'like', 'casetwins.%')->pluck('value', 'key')->all();
+        $this->assertSame(2, $saved['saved'] + $saved['skipped']);
+        $this->assertCount($saved['saved'], $rows);
+        foreach ($rows as $key => $value) {
+            $this->assertSame('XX: '.substr($key, strlen('casetwins.admin.')), $value);
+        }
+    }
+
+    #[Test]
     public function a_long_glossary_for_many_languages_still_starts_and_fits_the_settings_column(): void
     {
         // Each start remembers its tone, notes and glossary per language in one

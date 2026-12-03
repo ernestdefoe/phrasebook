@@ -292,13 +292,19 @@ class Runs
                 $strings = [];
                 $ledger = [];
                 $ids = [];
+                $taken = $this->linguistKeys($run->locale, $items->pluck('key')->all());
 
                 foreach ($items as $item) {
                     $source = $english[$item->key] ?? null;
+                    $twin = $taken[mb_strtolower($item->key)] ?? $item->key;
 
-                    if ($source === null || strlen($item->key) > self::LINGUIST_KEY_LENGTH || Validator::check($source, (string) $item->translation)) {
+                    if ($source === null || strlen($item->key) > self::LINGUIST_KEY_LENGTH || $twin !== $item->key || Validator::check($source, (string) $item->translation)) {
                         $skipped++;
                         continue;
+                    }
+
+                    if ($taken !== null) {
+                        $taken[mb_strtolower($item->key)] = $item->key;
                     }
 
                     $strings[] = ['key' => $item->key, 'locale' => $run->locale, 'value' => $item->translation, 'created_at' => $now, 'updated_at' => $now];
@@ -323,6 +329,30 @@ class Runs
         // Linguist rows for a language no pack provides are stored and never
         // shown: say so, rather than let it look like it worked.
         return ['saved' => $saved, 'skipped' => $skipped, 'installed' => $this->container->make(\Flarum\Locale\LocaleManager::class)->hasLocale($run->locale), 'cleared' => $this->clearIfDone($run)];
+    }
+
+    /**
+     * Linguist's keys as stored, by lower case, where its unique index ignores
+     * case (MySQL, MariaDB): it can hold only one of "Attendee" and "attendee"
+     * per language, so the second is skipped rather than written over the
+     * first. Null where keys compare exactly.
+     *
+     * @param list<string> $keys
+     *
+     * @return array<string, string>|null
+     */
+    private function linguistKeys(string $locale, array $keys): ?array
+    {
+        if (! in_array($this->db->getDriverName(), ['mysql', 'mariadb'], true)) {
+            return null;
+        }
+
+        $taken = [];
+        foreach ($this->db->table('fof_linguist_strings')->where('locale', $locale)->whereIn('key', $keys)->pluck('key') as $key) {
+            $taken[mb_strtolower((string) $key)] = (string) $key;
+        }
+
+        return $taken;
     }
 
     /**

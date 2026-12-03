@@ -1,0 +1,5 @@
+# Two keys that differ only in case, as mrcaspan/flarum2-email-editor has (placeholder_help.Attendee / .attendee).
+casetwins:
+  admin:
+    Attendee: Attendee
+    attendee: attendee
