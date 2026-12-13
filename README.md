@@ -81,11 +81,11 @@ Admin only, from end to end: nothing on any forum page (no JavaScript, CSS or pa
 
 ```sh
 composer require ernestdefoe/phrasebook
-php flarum migrate
+php flarum extension:enable ernestdefoe-phrasebook
 php flarum cache:clear
 ```
 
-Enable **Phrasebook** in the admin panel. Install [fof/linguist](https://github.com/FriendsOfFlarum/linguist) 2.0.0 or newer to save translations straight to the forum (older versions show placeholders wrongly in emails); without it, export them.
+Enabling runs Phrasebook's migrations; you can enable it in the admin panel instead of with the command. Install [fof/linguist](https://github.com/FriendsOfFlarum/linguist) 2.0.0 or newer to save translations straight to the forum (older versions show placeholders wrongly in emails); without it, export them.
 
 Optional PHP extensions: `zip` (language-pack export; YAML export works without it) and `intl` (language names).
 
